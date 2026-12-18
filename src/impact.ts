@@ -102,6 +102,8 @@ export class BattleAudio {
       src.connect(f).connect(envelope(t,len,vol));src.start(t,Math.random()*(1-len),len)
     }
     switch(type){
+      case 'train':
+        for(const delay of [0,.58]){thump(365,342,.62,.26,delay);thump(481,455,.63,.18,delay);burst(940,.5,.13,delay)}break
       case 'far':
         burst(155,.94,.27);thump(84,42,.82,.105);burst(290,.6,.09,.2);break
       case 'alert':thump(960,920,.085,.095);thump(960,920,.085,.095,.115);burst(2100,.16,.23);break
