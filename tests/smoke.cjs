@@ -34,6 +34,18 @@ const { chromium } = require("playwright");
     await page.keyboard.press("Escape");
     await page.getByText("返回车站").click();
     console.log("retry to menu ok");
+    await page.getByText(/选站/).click();
+    await page.getByText(/双闸口/).click();
+    await page.getByText("双人出车").click();
+    await page.locator('#station').filter({hasText:/06\s+双闸口/}).waitFor();
+    await page.locator('#p2').filter({hasText:/2P/}).waitFor();
+    await page.locator('#notice:empty').waitFor({state:'attached'});
+    await page.screenshot({path:'level6.png'});
+    await page.keyboard.press('Escape');
+    await page.getByText('重新出车').click();
+    await page.keyboard.press('Escape');
+    await page.getByText('返回车站').click();
+    console.log('station 06 co-op and retry ok');
   } finally {
     await browser.close();
   }
