@@ -2,5 +2,7 @@ node_modules/
 dist/
 .DS_Store
 *.log
-/铁甲夜班-*.png
-/铁甲夜班-*.docx
+/title.png
+/level1.png
+/design/source/fonts/
+__pycache__/
